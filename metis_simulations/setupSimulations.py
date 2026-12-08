@@ -122,30 +122,32 @@ class setupSimulations():
              params['startMJD'] = None
         return params
 
-    def loadInput(self):
+    def loadInput(self, inputFile):
 
         """
         Read in a file of recipe templates. Supports YAML and CSV formats,
         dispatching based on file extension.
         """
 
-        input_path = Path(self.params['inputFile'])
+        input_path = Path(inputFile)
         ext = input_path.suffix.lower()
 
         if ext in ('.yaml', '.yml'):
             with input_path.open(encoding="utf-8") as file:
-                self.allrcps = yaml.safe_load(file)
+                allrcps = yaml.safe_load(file)
             print(f"Recipes loaded from {input_path}")
         elif ext == '.csv':
-            self.allrcps = loadCSV(input_path, write_yaml=bool(self.params.get('writeYaml')))
+            allrcps = loadCSV(input_path, write_yaml=bool(self.params.get('writeYaml')))
         else:
             raise ValueError(f"Unsupported input format: {ext}. Use .yaml, .yml, or .csv")
 
-        isGood = self.checkInput("input_path")
+        isGood = self.checkInput(input_path,allrcps)
         if not isGood:
             sys.exit("Error in YAML files, aborting")
+
+        return allrcps
         
-    def checkInput(self,input_path):
+    def checkInput(self,input_path,allrcps):
 
         """
         Validate incoming yaml files.
@@ -171,13 +173,13 @@ class setupSimulations():
         isGood = True
 
         # first check mode's existence and values
-        for key in self.allrcps:
-            if("mode" not in self.allrcps[key].keys()):
+        for key in allrcps:
+            if("mode" not in allrcps[key].keys()):
                 print(f"mode is missing in file {input_path}")
                 isGood = False
             else:
-                if(self.allrcps[key]['mode'] not in self.checks['top']['mode']):
-                    print(f"{self.allrcps[key]['mode']} is invalid in file {input_path}")
+                if(allrcps[key]['mode'] not in self.checks['top']['mode']):
+                    print(f"{allrcps[key]['mode']} is invalid in file {input_path}")
                     isGood = False
             
         if(not isGood):
@@ -185,9 +187,9 @@ class setupSimulations():
             return isGood
 
         # check for required top level sections
-        for key in self.allrcps:
+        for key in allrcps:
             for val in self.checks["top"]["vals"]:
-                if(val not in self.allrcps[key].keys()):
+                if(val not in allrcps[key].keys()):
                     print(f"{val} is missing in file {input_path}")
                     isGood = False
         if(not isGood):
@@ -195,12 +197,12 @@ class setupSimulations():
             return isGood
            
         # check for required parameters in each section
-        for key in self.allrcps:
+        for key in allrcps:
             for elem in self.checks['req']:
-                if(elem in self.allrcps[key].keys()):
+                if(elem in allrcps[key].keys()):
                     for val in self.checks['req'][elem]:
-                        if(val not in self.allrcps[key][elem].keys()):
-                            print(f"Missing key {elem} in {val} in file {input_path}")
+                        if(val not in allrcps[key][elem].keys()):
+                            print(f"Missing key {val} in {elem} in file {input_path}")
                             isGood = False
                                
         if(not isGood):
@@ -209,11 +211,11 @@ class setupSimulations():
 
         # check for numerical values when required
 
-        for key in self.allrcps:
-            for val in self.allrcps[key]:
-                for elem in self.allrcps[key][val]:
+        for key in allrcps:
+            for val in allrcps[key]:
+                for elem in allrcps[key][val]:
                     if elem in self.checks["type"]["num"]:
-                        if(isinstance(self.allrcps[key][val][elem], (int, float, complex)) and not isinstance(self.allrcps[key][val][elem], bool)):
+                        if(isinstance(allrcps[key][val][elem], (int, float, complex)) and not isinstance(allrcps[key][val][elem], bool)):
                             pass
                         else:
                             print(f"Field {elem} is not numerical in {val} in {input_path}")
@@ -225,53 +227,55 @@ class setupSimulations():
         # cast int/float types as needed; the wrong type causes problems in FITS headers
         # there are four cases; int, float, integer list and float list
                      
-        for key in self.allrcps:
-            for elem in self.allrcps[key]:  
+        for key in allrcps:
+            for elem in allrcps[key]:  
                 if(elem in ["mode","do.catg","source"] ):
                     continue
-                for val in self.allrcps[key][elem]:
+                for val in allrcps[key][elem]:
                     if(val in self.checks["type"]['int']):
-                        if(not isinstance(self.allrcps[key][elem][val],int)):
+                        if(not isinstance(allrcps[key][elem][val],int)):
                             print(f"Casting {val} to int in {key} from {input_path}")
-                            self.allrcps[key][elem][val] = int(self.allrcps[key][elem][val])
+                            allrcps[key][elem][val] = int(allrcps[key][elem][val])
                     if(val in self.checks["type"]["float"]):
-                        if(not isinstance(self.allrcps[key][elem][val],float)):
+                        if(not isinstance(allrcps[key][elem][val],float)):
                             print(f"Casting {val} to float in {key} from {input_path}")
-                            self.allrcps[key][elem][val] = float(self.allrcps[key][elem][val])
+                            allrcps[key][elem][val] = float(allrcps[key][elem][val])
                     if(val in self.checks["type"]["floatList"]):
-                        for i in range(len(self.allrcps[key][elem][val])):
-                            if(not isinstance(self.allrcps[key][elem][val][i],float)):
+                        for i in range(len(allrcps[key][elem][val])):
+                            if(not isinstance(allrcps[key][elem][val][i],float)):
                                 print(f"Casting {val} to float in {key} from {input_path}")
-                                self.allrcps[key][elem][val] = float(self.allrcps[key][elem][val])
+                                allrcps[key][elem][val] = float(allrcps[key][elem][val])
                     if(val in self.checks["type"]["intList"]):
-                        for i in range(len(self.allrcps[key][elem][val])):
-                            if(not isinstance(self.allrcps[key][elem][val][i],int)):
+                        for i in range(len(allrcps[key][elem][val])):
+                            if(not isinstance(allrcps[key][elem][val][i],int)):
                                 print(f"Casting {val} to int in {key} from {input_path}")
-                                self.allrcps[key][elem][val][i] = float(self.allrcps[key][elem][val][i])
+                                allrcps[key][elem][val][i] = float(allrcps[key][elem][val][i])
 
         # now check for valid values, for discrete values from list
-        for key in self.allrcps:
-            for elem in self.allrcps[key]:  
+        for key in allrcps:
+            for elem in allrcps[key]:  
                 if(elem in ["mode","do.catg","source"] ):
                     continue
-                for val in self.allrcps[key][elem]:
+                for val in allrcps[key][elem]:
                     if(val in self.checks["vall"][elem]):
-                        if(self.allrcps[key][elem][val] not in self.checks["vall"][elem][val]):
-                            print(f"Invalid value of {self.allrcps[key][elem][val]} for {val} in {key} in {input_path}")
+                        if(allrcps[key][elem][val] not in self.checks["vall"][elem][val]):
+                            print(f"Invalid value of {allrcps[key][elem][val]} for {val} in {key} in {input_path}")
                             isGood = False
 
-        # now check for valid values, for ranges
-        for key in self.allrcps:
-            for elem in self.allrcps[key]:  
+        print("BB",self.checks["valr"])
+       # now check for valid values, for ranges
+        for key in allrcps:
+            for elem in allrcps[key]:  
                 if(elem in ["mode","do.catg","source"]):
                     continue
-                for val in self.allrcps[key][elem]:
+                for val in allrcps[key][elem]:
                     if(val in self.checks["valr"][elem]):
-                        if(self.allrcps[key][elem][val] < self.checks["valr"][elem][val][0]):
-                            print(f"Invalid value of {self.allrcps[key][elem][val]} for {val} in {key} in {input_path}")
+                        print(val,allrcps[key][elem])
+                        if(allrcps[key][elem][val] < self.checks["valr"][elem][val][0]):
+                            print(f"Invalid value of {allrcps[key][elem][val]} for {val} in {key} in {input_path}")
                             isGood = False
-                        elif(self.allrcps[key][elem][val] > self.checks["valr"][elem][val][1]):
-                            print(f"Invalid value of {self.allrcps[key][elem][val]} for {val} in {key} in {input_path}")
+                        elif(allrcps[key][elem][val] > self.checks["valr"][elem][val][1]):
+                            print(f"Invalid value of {allrcps[key][elem][val]} for {val} in {key} in {input_path}")
                             isGood = False
 
         if(not isGood):

@@ -41,6 +41,10 @@ acc:
     - wcu_temp
     - xshift
     - yshift
+  offsets:
+  all:
+    - pattern
+    - nRep
 req:
   mode: []
   offsets:
@@ -63,8 +67,6 @@ req:
   - is_temp
   - bb_temp
   - wcu_temp
-  - xshift
-  - yshift
 top:
   mode:
   - img_lm
@@ -154,6 +156,7 @@ vall:
     - short-L
     nd_filter_name:
     - open
+    - closed
     - ND_OD1
     - ND_OD2
     - ND_OD3
@@ -172,7 +175,7 @@ vall:
     - IFU
     - APP,LM
     - RAVC,IFU
-    - RAVC_LM
+    - RAVC,LM
     - PSF,OFFAXIS
     - PUP,LM
     - PUP,N
@@ -192,6 +195,7 @@ vall:
     - CHOPHOME
     - DETLIN
     - DISTORTION
+    - PSF,OFFAXIS
   wcu:
     current_fpmask:
     - open
@@ -199,13 +203,14 @@ vall:
     current_lamp:
     - laser
     - bb
+  offsets: {}
 valr:
   properties:
     dit:
-    - 0.001
+    - 0.0001
     - 1000000.0
     nDit:
-    - 0.001
+    - 0
     - 1000000.0
     nObs:
     - 0
@@ -226,3 +231,7 @@ valr:
     wcu_temp:
     - 0.001
     - 1000000.0
+  offsets:
+    nRep:
+    - 1
+    - 1000000
