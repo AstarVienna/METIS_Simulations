@@ -429,8 +429,8 @@ IFU_WAVE_RAW:
     dit: 0.0004
     ndit: 1
     wavelen: 3.555
-    filter_name: "open"
-    nd_filter_name: "ND-2.8"
+    filter_name: "ND-2.8"
+    nd_filter_name: "open"
     catg: "CALIB"
     tech: "IFU"
     type: "WAVE"
