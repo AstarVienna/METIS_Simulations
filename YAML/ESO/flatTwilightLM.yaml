@@ -8,7 +8,7 @@ LM_FLAT_TWILIGHT_RAW:
   properties:
     dit: 0.25
     ndit: 1
-    filter_name: open
+    filter_name: IB_4.05
     catg: CALIB
     tech: IMAGE,LM
     type: FLAT,TWILIGHT
