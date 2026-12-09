@@ -7,7 +7,7 @@ WCU_FLAT_N_RAW1:
     kwargs: {}
   properties:
     filter_name: "open"
-    nd_filter_name: "open"
+    nd_filter_name: "ND_OD3"
     catg: "CALIB"
     tech: "IMAGE,N"
     type: "FLAT,LAMP"
@@ -32,7 +32,7 @@ WCU_FLAT_N_RAW_OFF1:
     kwargs: {}
   properties:
     filter_name: "open"
-    nd_filter_name: "open"
+    nd_filter_name: "ND_OD3"
     catg: "CALIB"
     tech: "IMAGE,N"
     type: "DARK,WCUOFF"
@@ -57,7 +57,7 @@ WCU_FLAT_N_RAW2:
     kwargs: {}
   properties:
     filter_name: "open"
-    nd_filter_name: "open"
+    nd_filter_name: "ND_OD3"
     catg: "CALIB"
     tech: "IMAGE,N"
     type: "FLAT,LAMP"
@@ -82,7 +82,7 @@ WCU_FLAT_N_RAW_OFF2:
     kwargs: {}
   properties:
     filter_name: "open"
-    nd_filter_name: "open"
+    nd_filter_name: "ND_OD3"
     catg: "CALIB"
     tech: "IMAGE,N"
     type: "DARK,WCUOFF"
@@ -107,7 +107,7 @@ WCU_FLAT_N_RAW3:
     kwargs: {}
   properties:
     filter_name: "open"
-    nd_filter_name: "open"
+    nd_filter_name: "ND_OD3"
     catg: "CALIB"
     tech: "IMAGE,N"
     type: "FLAT,LAMP"
@@ -132,7 +132,7 @@ WCU_FLAT_N_RAW_OFF3:
     kwargs: {}
   properties:
     filter_name: "open"
-    nd_filter_name: "open"
+    nd_filter_name: "ND_OD3"
     catg: "CALIB"
     tech: "IMAGE,N"
     type: "DARK,WCUOFF"
@@ -157,7 +157,7 @@ WCU_FLAT_N_RAW4:
     kwargs: {}
   properties:
     filter_name: "open"
-    nd_filter_name: "open"
+    nd_filter_name: "ND_OD3"
     catg: "CALIB"
     tech: "IMAGE,N"
     type: "FLAT,LAMP"
@@ -182,7 +182,7 @@ WCU_FLAT_N_RAW_OFF4:
     kwargs: {}
   properties:
     filter_name: "open"
-    nd_filter_name: "open"
+    nd_filter_name: "ND_OD3"
     catg: "CALIB"
     tech: "IMAGE,N"
     type: "DARK,WCUOFF"
@@ -207,7 +207,7 @@ WCU_FLAT_N_RAW5:
     kwargs: {}
   properties:
     filter_name: "open"
-    nd_filter_name: "open"
+    nd_filter_name: "ND_OD3"
     catg: "CALIB"
     tech: "IMAGE,N"
     type: "FLAT,LAMP"
@@ -232,7 +232,7 @@ WCU_FLAT_N_RAW_OFF5:
     kwargs: {}
   properties:
     filter_name: "open"
-    nd_filter_name: "open"
+    nd_filter_name: "ND_OD3"
     catg: "CALIB"
     tech: "IMAGE,N"
     type: "DARK,WCUOFF"
