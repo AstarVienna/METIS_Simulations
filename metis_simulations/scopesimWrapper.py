@@ -211,7 +211,7 @@ def simulate(fname, rcp, small=False, skip_psf=False, progID = None, subDir = No
     import hashlib, pathlib
     
     hash = hashlib.md5(str(hdus).encode('utf-8')).hexdigest()
-    fname = pathlib.Path(str(fname).replace(".fits",f"_{hash[0:6]}.fits"))
+    #fname = pathlib.Path(str(fname).replace(".fits",f"_{hash[0:6]}.fits"))
 
     # Write the file with the original name with the hash placeholder.
     hdus.writeto(fname, overwrite=True)

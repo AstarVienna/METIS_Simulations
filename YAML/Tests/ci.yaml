@@ -118,7 +118,7 @@ IFU_SCI_CORONAGRAPH_RAW:
     ndit: 3
     filter_name: "open"
     nd_filter_name: "open"
-    wavelen: "3.555"
+    wavelen: 3.555
     catg: "SCIENCE"
     tech: "RAVC,IFU"
     type: "OBJECT"
@@ -136,7 +136,7 @@ IFU_SKY_CORONAGRAPH_RAW:
     ndit: 3
     filter_name: "open"
     nd_filter_name: "open"
-    wavelen: "3.555"
+    wavelen: 3.555
     catg: "CALIB"
     tech: "RAVC,IFU"
     type: "SKY"
@@ -429,8 +429,8 @@ IFU_WAVE_RAW:
     dit: 0.0004
     ndit: 1
     wavelen: 3.555
-    filter_name: "open"
-    nd_filter_name: "ND-2.8"
+    filter_name: "ND-2.8"
+    nd_filter_name: "open"
     catg: "CALIB"
     tech: "IFU"
     type: "WAVE"

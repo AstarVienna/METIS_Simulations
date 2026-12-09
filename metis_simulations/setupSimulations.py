@@ -54,6 +54,8 @@ class setupSimulations():
         
         with resources.open_text('metis_simulations', 'templates.yaml') as file:
             self.templates =  yaml.safe_load(file)
+        with resources.open_text('metis_simulations', 'checks.yaml') as file:
+            self.checks =  yaml.safe_load(file)
 
 
     def parseCommandLine(self,args):
@@ -120,24 +122,168 @@ class setupSimulations():
              params['startMJD'] = None
         return params
 
-    def loadInput(self):
+    def loadInput(self, inputFile):
 
         """
         Read in a file of recipe templates. Supports YAML and CSV formats,
         dispatching based on file extension.
         """
 
-        input_path = Path(self.params['inputFile'])
+        input_path = Path(inputFile)
         ext = input_path.suffix.lower()
 
         if ext in ('.yaml', '.yml'):
             with input_path.open(encoding="utf-8") as file:
-                self.allrcps = yaml.safe_load(file)
+                allrcps = yaml.safe_load(file)
             print(f"Recipes loaded from {input_path}")
         elif ext == '.csv':
-            self.allrcps = loadCSV(input_path, write_yaml=bool(self.params.get('writeYaml')))
+            allrcps = loadCSV(input_path, write_yaml=bool(self.params.get('writeYaml')))
         else:
             raise ValueError(f"Unsupported input format: {ext}. Use .yaml, .yml, or .csv")
+
+        isGood = self.checkInput(input_path,allrcps)
+        if not isGood:
+            sys.exit("Error in YAML files, aborting")
+
+        return allrcps
+        
+    def checkInput(self,input_path,allrcps):
+
+        """
+        Validate incoming yaml files.
+
+        Checks that required subsections and fields are present.
+        Checks for numerical values when necessary
+        Checks for valid input, either from a list or range of values.
+        Checks for floats/int for relevant parameters, casts to correct type if needed. 
+
+        Input: 
+            allrcps: dictionary of recipes loaded from YAML file
+            checks: dictionary of values for verification, loaded from YAML file
+            input_path: input YAML file path
+
+        Output:
+            dianostics messages
+            returns updated recipe dictionary and success flag
+
+        If new parameters need to be added, update the YAML file
+        """
+    
+        # is the input valid
+        isGood = True
+
+        # first check mode's existence and values
+        for key in allrcps:
+            if("mode" not in allrcps[key].keys()):
+                print(f"mode is missing in file {input_path}")
+                isGood = False
+            else:
+                if(allrcps[key]['mode'] not in self.checks['top']['mode']):
+                    print(f"{allrcps[key]['mode']} is invalid in file {input_path}")
+                    isGood = False
+            
+        if(not isGood):
+            print("Fix modes before continuing")
+            return isGood
+
+        # check for required top level sections
+        for key in allrcps:
+            for val in self.checks["top"]["vals"]:
+                if(val not in allrcps[key].keys()):
+                    print(f"{val} is missing in file {input_path}")
+                    isGood = False
+        if(not isGood):
+            print("Make sure all required sections are present")
+            return isGood
+           
+        # check for required parameters in each section
+        for key in allrcps:
+            for elem in self.checks['req']:
+                if(elem in allrcps[key].keys()):
+                    for val in self.checks['req'][elem]:
+                        if(val not in allrcps[key][elem].keys()):
+                            print(f"Missing key {val} in {elem} in file {input_path}")
+                            isGood = False
+                               
+        if(not isGood):
+            print("There are missing fields in one or more YAML files (see above), exiting")
+            return isGood
+
+        # check for numerical values when required
+
+        for key in allrcps:
+            for val in allrcps[key]:
+                for elem in allrcps[key][val]:
+                    if elem in self.checks["type"]["num"]:
+                        if(isinstance(allrcps[key][val][elem], (int, float, complex)) and not isinstance(allrcps[key][val][elem], bool)):
+                            pass
+                        else:
+                            print(f"Field {elem} is not numerical in {val} in {input_path}")
+                            isGood = False
+        if(not isGood):
+            print("There is non numerical input in one or more YAML files (see above), exiting")
+            return isGood
+
+        # cast int/float types as needed; the wrong type causes problems in FITS headers
+        # there are four cases; int, float, integer list and float list
+                     
+        for key in allrcps:
+            for elem in allrcps[key]:  
+                if(elem in ["mode","do.catg","source"] ):
+                    continue
+                for val in allrcps[key][elem]:
+                    if(val in self.checks["type"]['int']):
+                        if(not isinstance(allrcps[key][elem][val],int)):
+                            print(f"Casting {val} to int in {key} from {input_path}")
+                            allrcps[key][elem][val] = int(allrcps[key][elem][val])
+                    if(val in self.checks["type"]["float"]):
+                        if(not isinstance(allrcps[key][elem][val],float)):
+                            print(f"Casting {val} to float in {key} from {input_path}")
+                            allrcps[key][elem][val] = float(allrcps[key][elem][val])
+                    if(val in self.checks["type"]["floatList"]):
+                        for i in range(len(allrcps[key][elem][val])):
+                            if(not isinstance(allrcps[key][elem][val][i],float)):
+                                print(f"Casting {val} to float in {key} from {input_path}")
+                                allrcps[key][elem][val] = float(allrcps[key][elem][val])
+                    if(val in self.checks["type"]["intList"]):
+                        for i in range(len(allrcps[key][elem][val])):
+                            if(not isinstance(allrcps[key][elem][val][i],int)):
+                                print(f"Casting {val} to int in {key} from {input_path}")
+                                allrcps[key][elem][val][i] = float(allrcps[key][elem][val][i])
+
+        # now check for valid values, for discrete values from list
+        for key in allrcps:
+            for elem in allrcps[key]:  
+                if(elem in ["mode","do.catg","source"] ):
+                    continue
+                for val in allrcps[key][elem]:
+                    if(val in self.checks["vall"][elem]):
+                        if(allrcps[key][elem][val] not in self.checks["vall"][elem][val]):
+                            print(f"Invalid value of {allrcps[key][elem][val]} for {val} in {key} in {input_path}")
+                            isGood = False
+
+        print("BB",self.checks["valr"])
+       # now check for valid values, for ranges
+        for key in allrcps:
+            for elem in allrcps[key]:  
+                if(elem in ["mode","do.catg","source"]):
+                    continue
+                for val in allrcps[key][elem]:
+                    if(val in self.checks["valr"][elem]):
+                        print(val,allrcps[key][elem])
+                        if(allrcps[key][elem][val] < self.checks["valr"][elem][val][0]):
+                            print(f"Invalid value of {allrcps[key][elem][val]} for {val} in {key} in {input_path}")
+                            isGood = False
+                        elif(allrcps[key][elem][val] > self.checks["valr"][elem][val][1]):
+                            print(f"Invalid value of {allrcps[key][elem][val]} for {val} in {key} in {input_path}")
+                            isGood = False
+
+        if(not isGood):
+            print("Invalid valid values in some YAMLs (see above)")
+            return isGood
+
+        return isGood
+    
 
     def loadYAML(self):
 
