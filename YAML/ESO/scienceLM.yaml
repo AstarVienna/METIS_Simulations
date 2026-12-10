@@ -12,6 +12,7 @@ LM_IMAGE_SCI_RAW:
     catg: "SCIENCE"
     tech: "IMAGE,LM"
     type: "OBJECT"
+    object: "star_field"
     tplname: "METIS_img_lm_obs_GenericOffset"
     nObs: 1
   offsets:

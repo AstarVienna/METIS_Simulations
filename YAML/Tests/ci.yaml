@@ -86,6 +86,7 @@ LM_IMAGE_SCI_CORONAGRAPH_RAW:
     catg: "SCIENCE"
     tech: "APP,LM"
     type: "OBJECT"
+    object: "calib_star"
     tplname: "METIS_img_lm_app_obs_FixedOffset"
     nObs: 1
 
@@ -122,6 +123,7 @@ IFU_SCI_CORONAGRAPH_RAW:
     catg: "SCIENCE"
     tech: "RAVC,IFU"
     type: "OBJECT"
+    object: "calib_star"
     tplname: "METIS_ifu_vc_obs_FixedSkyOffset"
     nObs: 1
 
@@ -275,6 +277,7 @@ LM_IMAGE_SCI_RAW:
     catg: "SCIENCE"
     tech: "IMAGE,LM"
     type: "OBJECT"
+    object: "star_field"
     tplname: "METIS_img_lm_obs_GenericOffset"
     nObs: 1
 
@@ -309,6 +312,7 @@ N_LSS_SCI_RAW:
     catg: "SCIENCE"
     tech: "LSS,N"
     type: "OBJECT"
+    object: "simple_gal"
     tplname: "METIS_spec_n_obs_AutoChopNodOnSlit"
     nObs: 1
 
