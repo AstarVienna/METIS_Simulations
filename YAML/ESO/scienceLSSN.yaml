@@ -12,6 +12,7 @@ N_LSS_SCI_RAW:
     catg: "SCIENCE"
     tech: "LSS,N"
     type: "OBJECT"
+    object: "simple_gal"
     tplname: "METIS_spec_n_obs_AutoChopNodOnSlit"
     nObs: 1
 
