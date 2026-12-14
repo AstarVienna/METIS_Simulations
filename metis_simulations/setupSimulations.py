@@ -462,7 +462,7 @@ class setupSimulations():
 
             else:
                 darkParms.append((props['dit'],props['ndit'],props['tech']))
-            flatParms.append((props['filter_name'],props['nd_filter_name'],props['tech']))
+            flatParms.append((props['filter_name'],props.get('nd_filter_name', 'open'),props['tech']))
 
 
 
