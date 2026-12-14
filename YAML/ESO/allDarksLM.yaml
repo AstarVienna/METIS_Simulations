@@ -142,3 +142,59 @@ DARK_LM_RAW8:
     tplname: "METIS_img_lm_det_dark"
     nObs: 5
 
+
+############### SLOW READOUT MODE DARKS (min DIT 1.3 s) ################
+
+DARK_LM_SLOW_RAW1:
+  do.catg: DARK_LM_RAW
+  mode: "img_lm"
+  source: 
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 1.3
+    ndit: 1
+    filter_name: "closed"
+    nd_filter_name: "open"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DARK"
+    tplname: "METIS_img_lm_det_dark"
+    detector_readout_mode: slow
+    nObs: 5
+
+DARK_LM_SLOW_RAW2:
+  do.catg: DARK_LM_RAW
+  mode: "img_lm"
+  source: 
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 2.
+    ndit: 1
+    filter_name: "closed"
+    nd_filter_name: "open"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DARK"
+    tplname: "METIS_img_lm_det_dark"
+    detector_readout_mode: slow
+    nObs: 5
+
+DARK_LM_SLOW_RAW3:
+  do.catg: DARK_LM_RAW
+  mode: "img_lm"
+  source: 
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 10.
+    ndit: 1
+    filter_name: "closed"
+    nd_filter_name: "open"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DARK"
+    tplname: "METIS_img_lm_det_dark"
+    detector_readout_mode: slow
+    nObs: 5
