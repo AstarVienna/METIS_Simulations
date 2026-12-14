@@ -241,6 +241,7 @@ def generateStaticCalibs(outputDir):
     hdu = fits.BinTableHDU.from_columns(cList)
     primaryhdu = fits.PrimaryHDU()
     primaryhdu.header['HIERARCH ESO PRO CATG'] = "ATM_PROFILE"
+    primaryhdu.header['INSTRUME'] = "METIS"
 
     hdu.header[f'TUNIT1']="km"
     hdu.header[f'TUNIT2']="mb"
