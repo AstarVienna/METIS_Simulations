@@ -9,52 +9,65 @@ def runSimulationBlock(yamlFiles, params, args):
 
     allDarks = []
     allFlats = []
+    
     # parse any command line overrides
+
+    simulationSet = ss.setupSimulations()
+    extraParams = simulationSet.parseCommandLine(args)
+    simulationSet.params = params
+    simulationSet.params['nCores'] = int(simulationSet.params['nCores'])
+
+    if simulationSet.params.get('progID') is None:
+        simulationSet.params['progID'] = 'SIMULATION'
+            
+    # override parameters with input
+    for elem in extraParams:
+        if(extraParams[elem] is not None):
+            simulationSet.params[elem] = extraParams[elem]
+
+    # load the YAML files, rename duplicate keys  and then combine into a single dictionary
     
+    allrcps = {}
+    ii = 0
+    redo = {}
     for yamlFile in yamlFiles:
-        params['inputFile'] = yamlFile
+        rcp = simulationSet.loadInput(yamlFile)
+        for key in rcp.keys():
+            print("GG",key)
+            if(key in allrcps.keys()):
+                newkey = f"{key}_{ii}"
+                redo[key] = newkey
+                print("HH",key,newkey)
+                ii += 1
+        for key in redo:
+            
+            rcp[redo[key]] = rcp.pop(key)
 
-        # instantiate a simulation set and assign the general parameters
-    
-        simulationSet = ss.setupSimulations()
-        extraParams = simulationSet.parseCommandLine(args)
-        simulationSet.params = params
-
-        # override parameters with input
-        for elem in extraParams:
-            if(extraParams[elem] is not None):
-                simulationSet.params[elem] = extraParams[elem]
-
-        if simulationSet.params.get('progID') is None:
-            simulationSet.params['progID'] = 'SIMULATION'
-
-        simulationSet.params['nCores'] = int(simulationSet.params['nCores'])
-
-        # load the YAML file
-
-        simulationSet.loadYAML()
-
-        if simulationSet.params.get('testRun') and simulationSet.params.get('writeYaml'):
-            continue
-
-        # get the start date
-        simulationSet.getStartDate()
-
-        # run the simulations
-        simulationSet.runSimulations()
-
-        #if not params['testRun']:
-        #    simulationSet.updateHeaders()
-
-        # keep track of the date for the next template
-        params['startMJD'] = simulationSet.endDate.strftime('%Y-%m-%d %H:%M:%S')
-
-        # and a running tally of the parameters for darks and flats
+        allrcps = allrcps | rcp
         
-        if(params['doCalib'] > 0):
-            simulationSet.calculateCalibs()
-            allDarks = allDarks + simulationSet.darkParms
-            allFlats = allFlats + simulationSet.flatParms
+    simulationSet.allrcps = allrcps
+
+    if simulationSet.params.get('testRun') and simulationSet.params.get('writeYaml'):
+        return
+
+    # get the start date
+    simulationSet.getStartDate()
+
+    # run the simulations
+    simulationSet.runSimulations()
+
+    #if not params['testRun']:
+    #    simulationSet.updateHeaders()
+
+    # keep track of the date for the next template
+    params['startMJD'] = simulationSet.endDate.strftime('%Y-%m-%d %H:%M:%S')
+
+    # and a running tally of the parameters for darks and flats
+        
+    if(params['doCalib'] > 0):
+        simulationSet.calculateCalibs()
+        allDarks = allDarks + simulationSet.darkParms
+        allFlats = allFlats + simulationSet.flatParms
 
         
     if params.get('testRun') and params.get('writeYaml'):
@@ -66,7 +79,7 @@ def runSimulationBlock(yamlFiles, params, args):
         
         allDarks = list(set(allDarks))
         allFlats = list(set(allFlats))
-
+    
         simulationSet.allFileNames = []
         simulationSet.allmjd = []
 
@@ -74,7 +87,6 @@ def runSimulationBlock(yamlFiles, params, args):
         simulationSet.calculateFlats(allFlats,"skyFlat")
         simulationSet.calculateFlats(allFlats,"lampFlat")
 
-    
     if(params['doStatic'] == True):
         mcp.generateStaticCalibs(params['outputDir'])
 

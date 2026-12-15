@@ -23,7 +23,8 @@ IFU_WAVE_RAW:
     bb_temp: 300
     is_temp: 300
     wcu_temp: 300
-
+    x_shift: 0
+    y_shift: 0
 
 IFU_WAVE_RAW_OFF:
   do.catg: IFU_WCU_OFF_RAW
@@ -49,3 +50,5 @@ IFU_WAVE_RAW_OFF:
     bb_temp: 300
     is_temp: 300
     wcu_temp: 300
+    x_shift: 0
+    y_shift: 0

@@ -6,10 +6,10 @@ LM_DISTORTION_RAW:
     name: empty_sky
     kwargs: {}
   properties:
-    dit: 10.
-    ndit: 20
-    filter_name: "open"
-    nd_filter_name: "open"
+    dit: 0.2
+    ndit: 10
+    filter_name: "Lp"
+    nd_filter_name: "ND_OD4"
     catg: "CALIB"
     tech: "IMAGE,LM"
     type: "DISTORTION"
@@ -18,8 +18,8 @@ LM_DISTORTION_RAW:
   wcu:
     current_lamp: "bb"
     current_fpmask: "grid_lm"
-    bb_aperture: 0.5
-    bb_temp: 8000
+    bb_aperture: 0.1
+    bb_temp: 2500
     is_temp: 300
     wcu_temp: 300
     xshift: 0
@@ -33,9 +33,9 @@ LM_DISTORTION_RAW_OFF:
     name: empty_sky
     kwargs: {}
   properties:
-    dit: 10.
-    ndit: 20
-    filter_name: "open"
+    dit: 0.2
+    ndit: 10
+    filter_name: "Lp"
     nd_filter_name: "open"
     catg: "CALIB"
     tech: "IMAGE,LM"
@@ -46,7 +46,7 @@ LM_DISTORTION_RAW_OFF:
     current_lamp: "bb"
     current_fpmask: "open"
     bb_aperture: 0.0
-    bb_temp: 8000
+    bb_temp: 2500
     is_temp: 300
     wcu_temp: 300
     xshift: 0
