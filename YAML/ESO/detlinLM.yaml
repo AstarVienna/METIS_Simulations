@@ -767,3 +767,806 @@ DETLIN_2RG_RAW16_OFF:
     bb_temp: 800
     is_temp: 300
     wcu_temp: 300
+
+
+############ SLOW READOUT MODE DETLIN (min DIT 1.3 s, reduced lamp flux) ##################
+
+DETLIN_2RG_SLOW_RAW1:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 1.3
+    ndit: 1
+    filter_name: "IB_4.05"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW2:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 1.3
+    ndit: 1
+    filter_name: "IB_4.05"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW3:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 2.
+    ndit: 1
+    filter_name: "IB_4.05"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW4:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 2.
+    ndit: 1
+    filter_name: "IB_4.05"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW5:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 4.
+    ndit: 1
+    filter_name: "IB_4.05"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW6:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 4.
+    ndit: 1
+    filter_name: "IB_4.05"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW7:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 8.
+    ndit: 1
+    filter_name: "IB_4.05"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW8:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 8.
+    ndit: 1
+    filter_name: "IB_4.05"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW9:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 16.
+    ndit: 1
+    filter_name: "IB_4.05"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW10:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 16.
+    ndit: 1
+    filter_name: "IB_4.05"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW11:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 24.
+    ndit: 1
+    filter_name: "IB_4.05"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW12:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 24.
+    ndit: 1
+    filter_name: "IB_4.05"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW13:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 32.
+    ndit: 1
+    filter_name: "IB_4.05"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW14:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 32.
+    ndit: 1
+    filter_name: "IB_4.05"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW15:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 48.
+    ndit: 1
+    filter_name: "IB_4.05"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW16:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 48.
+    ndit: 1
+    filter_name: "IB_4.05"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW1_OFF:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 1.3
+    ndit: 1
+    filter_name: "closed"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW2_OFF:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 1.3
+    ndit: 1
+    filter_name: "closed"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW3_OFF:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 2.
+    ndit: 1
+    filter_name: "closed"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW4_OFF:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 2.
+    ndit: 1
+    filter_name: "closed"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW5_OFF:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 4.
+    ndit: 1
+    filter_name: "closed"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW6_OFF:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 4.
+    ndit: 1
+    filter_name: "closed"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW7_OFF:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 8.
+    ndit: 1
+    filter_name: "closed"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW8_OFF:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 8.
+    ndit: 1
+    filter_name: "closed"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW9_OFF:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 16.
+    ndit: 1
+    filter_name: "closed"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW10_OFF:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 16.
+    ndit: 1
+    filter_name: "closed"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW11_OFF:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 24.
+    ndit: 1
+    filter_name: "closed"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW12_OFF:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 24.
+    ndit: 1
+    filter_name: "closed"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW13_OFF:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 32.
+    ndit: 1
+    filter_name: "closed"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW14_OFF:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 32.
+    ndit: 1
+    filter_name: "closed"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW15_OFF:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 48.
+    ndit: 1
+    filter_name: "closed"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300
+
+DETLIN_2RG_SLOW_RAW16_OFF:
+  do.catg: DETLIN_2RG_RAW
+  mode: "wcu_img_lm"
+  source:
+    name: empty_sky
+    kwargs: {}
+  properties:
+    dit: 48.
+    ndit: 1
+    filter_name: "closed"
+    nd_filter_name: "ND_OD3"
+    catg: "CALIB"
+    tech: "IMAGE,LM"
+    type: "DETLIN"
+    tplname: "METIS_img_lm_cal_DetLin"
+    detector_readout_mode: slow
+    nObs: 1
+  wcu:
+    current_lamp: "bb"
+    current_fpmask: "open"
+    bb_aperture: 0.04
+    bb_temp: 800
+    is_temp: 300
+    wcu_temp: 300

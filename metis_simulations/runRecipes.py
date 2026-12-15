@@ -281,7 +281,7 @@ class runRecipes():
             elif(",N" in props['tech']):
                 df = json.loads(json.dumps(sd.DARKN))
                 df['mode'] = "img_n"
-            elif("IFU" in props['tech']])):
+            elif("IFU" in props['tech']):
                 df = json.loads(json.dumps(sd.DARKIFU))
                 df['mode'] = "lms"
             else:
