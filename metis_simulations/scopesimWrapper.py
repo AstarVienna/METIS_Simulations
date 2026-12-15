@@ -207,6 +207,11 @@ def simulate(fname, rcp, small=False, skip_psf=False, progID = None, subDir = No
     # can't remember why this is here, check \TODO
     hdus[0][0].header['HIERARCH ESO DPR TECH'] = props["tech"]
 
+    # mandatory keyword (DICD): target name if given in the YAML, otherwise DPR.TYPE
+    hdus[0][0].header['OBJECT'] = props.get("object", props["type"])
+    if "object" in props:
+        hdus[0][0].header['HIERARCH ESO OBS TARG NAME'] = props["object"]
+
     hdus = updateHeaders(hdus[0], props["MJD-OBS"], progID, subDir, offsets)
     import hashlib, pathlib
     
