@@ -325,6 +325,8 @@ Running the versions of the command listed at the top of this document generates
  - DPR.CATG
  - DPR.TECH
  - DPR.TYPE
+ - OBJECT
+ - OBS.TARG.NAME (if a target name is given)
  - INS.MODE
  - INS.OPTI*.NAME (depends on instrument)
  - SEQ.WCU.LASERn
@@ -586,6 +588,8 @@ tech:  one of
 |PSF,OFFAXIS  |off axis PSF (coronagraph)    |
 |PUPIL        |pupil imaging                 |
 
+
+ object: optional, target name written to OBJECT and OBS.TARG.NAME (default: OBJECT is set to type, OBS.TARG.NAME is omitted)
 
  nObs: number of each observation to execute
 

@@ -12,6 +12,7 @@ LM_LSS_SCI_RAW:
     catg: "SCIENCE"
     tech: "LSS,LM"
     type: "OBJECT"
+    object: "simple_gal"
     tplname: "METIS_spec_lm_obs_AutoNodOnSlit"
     slit: "A-19_0"      
     pupil_transmission: 1

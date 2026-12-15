@@ -12,6 +12,7 @@ N_IMAGE_SCI_RAW:
     catg: "SCIENCE"
     tech: "IMAGE,N"
     type: "OBJECT"
+    object: "star_field"
     tplname: "METIS_img_n_obs_GenericChopNod"
     nObs: 1
 

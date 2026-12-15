@@ -13,6 +13,7 @@ IFU_SCI_RAW:
     catg: "SCIENCE"
     tech: "IFU"
     type: "OBJECT"
+    object: "simple_gal"
     tplname: "METIS_ifu_obs_GenericOffset"
     nObs: 1
 

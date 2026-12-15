@@ -14,6 +14,7 @@ IFU_SCI_CORONAGRAPH_RAW:
     catg: "SCIENCE"
     tech: "RAVC,IFU"
     type: "OBJECT"
+    object: "calib_star"
     tplname: "METIS_ifu_vc_obs_FixedSkyOffset"
     nObs: 1
 
