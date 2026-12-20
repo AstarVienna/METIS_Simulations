@@ -477,6 +477,7 @@ N_FLAT_TWILIGHT_RAW:
     dit: 0.25
     ndit: 1
     filter_name: open
+    nd_filter_name: open
     catg: CALIB
     tech: IMAGE,N
     type: FLAT,TWILIGHT

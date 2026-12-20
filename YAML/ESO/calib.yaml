@@ -160,7 +160,7 @@ IFU_DISTORTION_RAW:
   properties:
     dit: 0.25
     ndit: 1
-    #filter_name: "Lp"
+    filter_name: "open"
     nd_filter_name: "ND-2.8"
     catg: "CALIB"
     tech: "IFU"
